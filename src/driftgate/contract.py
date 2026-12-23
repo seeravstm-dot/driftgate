@@ -115,7 +115,7 @@ def dump(contract: Contract, batches: str, rows: int) -> str:
         if column["empty"] == 1.0:
             del column["empty"]
         for name in ("min", "max", "days"):
-            if name in column and column[name].is_integer():
+            if name in column and float(column[name]).is_integer():
                 column[name] = int(column[name])
     for name in ("rows", "unique", "always"):
         if not data[name]:
