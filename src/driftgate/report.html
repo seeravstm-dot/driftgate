@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>driftgate - __TITLE__</title>
+<style>
+:root{color-scheme:light dark;--page:#f9f9f7;--card:#fcfcfb;--ink:#0b0b0b;--soft:#52514e;--line:#e1e0d9;
+--bad:#d03b3b;--odd:#fab219;--good:#0ca30c;--now:#2a78d6;--usual:#d5d4cc;
+--h0:#e7eff9;--h1:#cde2fb;--h2:#9ec5f4;--h3:#5598e7;--none:#efeee9}
+@media(prefers-color-scheme:dark){:root{--page:#0d0d0d;--card:#1a1a19;--ink:#fff;--soft:#c3c2b7;--line:#2c2c2a;
+--now:#3987e5;--usual:#4a4a46;--h0:#16243a;--h1:#0d366b;--h2:#184f95;--h3:#256abf;--none:#222221}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1240px;padding:28px;background:var(--page);color:var(--ink);
+font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h3{font-size:14px;margin:0 0 4px;font-weight:600;overflow-wrap:anywhere}
+h3 b{font-weight:600;color:var(--now)}
+header p{margin:0 0 14px;color:var(--soft)}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 18px;color:var(--soft)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px;
+scroll-margin-top:12px}
+article{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+article p,article ul{margin:0 0 6px;color:var(--soft);overflow-wrap:anywhere} article ul{padding-left:18px}
+.chip{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:20px;padding:1px 9px;color:var(--soft)}
+.chip.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.chip.odd{background:var(--odd);border-color:var(--odd);color:#0b0b0b}
+.mark{display:inline-block;width:18px;height:18px;line-height:17px;border-radius:9px;text-align:center;
+font-size:12px;font-weight:700;margin-right:7px}
+.mark.error{background:var(--bad);color:#fff} .mark.warning{background:var(--odd);color:#0b0b0b}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px;margin:10px 0}
+figure{margin:0;min-width:0;max-width:560px}
+figcaption{font-weight:600;font-size:12px;color:var(--soft);margin-bottom:6px}
+.scroll{overflow-x:auto}
+svg{display:block;font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+svg.chart{width:100%;height:auto}
+.soft{fill:var(--soft);font-size:11px} .base{stroke:var(--soft)} .hit{fill:transparent}
+.usual{fill:var(--usual)} .now{fill:var(--now)} g:hover .now{opacity:.75}
+.h0{fill:var(--h0)} .h1{fill:var(--h1)} .h2{fill:var(--h2)} .h3{fill:var(--h3)}
+rect.bad{fill:var(--bad)} rect.odd{fill:var(--odd)} .none{fill:var(--none)}
+.map rect:hover{stroke:var(--ink);stroke-width:1.5}
+pre{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:var(--page);border:1px solid var(--line);
+white-space:pre-wrap;overflow-wrap:anywhere}
+code{font:12px/1.45 ui-monospace,Consolas,monospace}
+</style>
+<header>
+<h1>__TITLE__</h1>
+<p>__HEAD__. Every cell is one column of one file. A click on a coloured one shows what has happened.</p>
+<div class="key"><span><i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i
+style="background:var(--h2)"></i><i style="background:var(--h3)"></i>as different as files usually are</span>
+<span><i style="background:var(--odd)"></i>unusual</span>
+<span><i style="background:var(--bad)"></i>broken</span>
+<span><i style="background:var(--usual)"></i>usual share of the rows</span>
+<span><i style="background:var(--now)"></i>share in this file</span></div>
+</header>
+__BODY__
+</html>

@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "driftgate"
+version = "0.1.0"
+description = "Stops bad data files at the door, and says what happened to them."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Matvei Karyakin" }]
+keywords = ["data-quality", "data-contracts", "data-drift", "polars", "parquet", "etl", "validation", "monitoring"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=2.0",
+    "polars>=2.2",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0",
+    "rich>=13.9",
+    "structlog>=24.4",
+    "typer>=0.15",
+]
+
+[project.scripts]
+driftgate = "driftgate.cli:main"
+
+[project.urls]
+Source = "https://github.com/seeravstm-dot/driftgate"
+Issues = "https://github.com/seeravstm-dot/driftgate/issues"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-xdist>=3.6",
+    "ruff>=0.8",
+    "types-pyyaml>=6.0",
+]
+# The real flights for benchmarks/flights.py.
+bench = ["nycflights13>=0.0.3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/driftgate"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RET", "PTH", "C4", "ARG", "ASYNC", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ARG001"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q --strict-markers"
